@@ -1,0 +1,22 @@
+.footer {
+    background-color: cornflowerblue;    
+    color: aliceblue;
+    text-align: center;
+    padding: 10px;
+    font-size: 0.9rem;
+}
+
+.header {
+    background-color: cornflowerblue;
+    color: aliceblue;
+    padding: 15px;
+    text-align: center;
+    font-size: 1.5rem;
+}
+
+.content {
+    padding: 20px;
+    min-height: 200vh;
+    background-color: #f9f9f9;
+    color: #333;
+}
