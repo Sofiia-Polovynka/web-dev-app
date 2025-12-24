@@ -1,16 +1,19 @@
 import { Component } from '@angular/core';
 import { WebItem } from '../../shared/models/web-item.model';
 import { CommonModule } from '@angular/common';
-import { ItemsCard } from './item-card/items-card'; // Шлях до файлу БЕЗ .ts та .component
+import { FormsModule } from '@angular/forms';
+import { ItemsCard } from './item-card/items-card'; 
 
 @Component({
   selector: 'app-items-list',
   standalone: true,
-  imports: [CommonModule, ItemsCard], 
+  imports: [CommonModule, FormsModule, ItemsCard], 
   templateUrl: './item-list.html',
   styleUrl: './item-list.css'
 })
+
 export class ItemsList {
+  searchText: string = ''
   webItems: WebItem[] = [
     {
       id: 1,
@@ -24,7 +27,7 @@ export class ItemsList {
       rating: 4.9,
       tags: ['web', 'framework', 'spa'],
       isStable: true
-    }, // Кома між об'єктами
+    }, 
     {
       id: 2,
       title: 'VS Code',
@@ -38,5 +41,16 @@ export class ItemsList {
       tags: ['editor', 'tool', 'ide'],
       isStable: true
     }
-  ]; // Дужка закриває масив ТУТ
+  ]; 
+  
+  handleItemSelected(selectedItem: any) {
+    console.log('Обраний елемент:', selectedItem);
+    alert('Ви обрали: ' + selectedItem.title); 
+  }
+
+  get filteredItems() {
+    return this.webItems.filter(item =>
+    item.title.toLowerCase().includes(this.searchText.toLowerCase())
+    );
+  }
 }

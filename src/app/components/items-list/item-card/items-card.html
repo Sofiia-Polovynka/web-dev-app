@@ -10,7 +10,11 @@
     <h3>{{ item.title }}</h3>
     
     @if (item.rating >= 4.8) {
-      <p style="color: #ffa000; font-weight: bold;">⭐ Топ вибір</p>
+      <p style="color: #ffa000; font-weight: bold; margin: 0;">⭐ Топ вибір</p>
+    }
+
+    @if (isRecentUpdate(item.releaseDate)) {
+      <p class="recent-label">✨ Нове оновлення</p>
     }
 
     <p><strong>Рейтинг:</strong> {{ item.rating }} ★</p>
@@ -18,5 +22,9 @@
     @if (item.isStable) {
       <p class="actual">✅ Стабільна версія</p>
     }
+
+    <div class="card-actions">
+      <button class="details-btn" (click)="onDetailsClick ()">Детальніше</button> 
+    </div>
   </div>
 </div>

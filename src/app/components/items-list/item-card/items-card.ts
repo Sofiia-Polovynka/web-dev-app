@@ -1,24 +1,29 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core'; 
 import { WebItem } from '../../../shared/models/web-item.model';
-import { CommonModule, DatePipe } from '@angular/common';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-item-card',
   standalone: true,
-  imports: [CommonModule], 
+  imports: [CommonModule],
   templateUrl: './items-card.html',
   styleUrl: './items-card.css'
 })
 
 export class ItemsCard {
-  @Input() item!: WebItem;
+  @Input() item!: any; 
 
+  @Output() selectItem = new EventEmitter<WebItem>();
+
+  onDetailsClick(): void {
+    this.selectItem.emit(this.item);
+  }
 
   isRecentUpdate(date: Date): boolean {
     const now = new Date();
     const release = new Date(date);
     const diffTime = Math.abs(now.getTime() - release.getTime());
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    return diffDays <= 90;
+    return Math.ceil(diffTime / (1000 * 60 * 60 * 24)) <= 90;
+
+    }
   }
-}

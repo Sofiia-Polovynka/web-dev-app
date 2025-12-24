@@ -1,7 +1,23 @@
 <div class="container">
-    <h1 class="list-title">Web Development Tools List</h1>
-    
-    @for (element of webItems; track element.id) {
-      <app-item-card [item]="element"></app-item-card>
+  <h2>Список інструментів</h2>
+
+  <div class="search-box">
+    <input 
+      type="text" 
+      [(ngModel)]="searchText" 
+      placeholder="Введіть назву для пошуку..."
+      class="form-control"
+    >
+  </div>
+
+  <div class="items-grid">
+    @for (element of filteredItems; track element.id) {
+      <app-item-card 
+        [item]="element" 
+        (selectItem)="handleItemSelected($event)">
+      </app-item-card>
+    } @empty {
+      <p class="no-results">Нічого не знайдено за вашим запитом "{{searchText}}"</p>
     }
   </div>
+</div>
