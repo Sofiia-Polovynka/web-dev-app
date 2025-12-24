@@ -1,0 +1,25 @@
+.web-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 10px 15px;
+  margin-bottom: 12px;
+  border: 1px solid #eee;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  transition: transform 0.2s;
+}
+
+.web-image {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+.web-content {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  align-items: center;
+}
