@@ -1,0 +1,7 @@
+<div class="container">
+    <h1 class="list-title">Web Development Tools List</h1>
+    
+    @for (element of webItems; track element.id) {
+      <app-item-card [item]="element"></app-item-card>
+    }
+  </div>
