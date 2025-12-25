@@ -1,11 +1,11 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core'; 
 import { WebItem } from '../../../shared/models/web-item.model';
 import { CommonModule } from '@angular/common';
-
+import { RouterModule } from '@angular/router';
 @Component({
   selector: 'app-item-card',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterModule],
   templateUrl: './items-card.html',
   styleUrl: './items-card.css'
 })

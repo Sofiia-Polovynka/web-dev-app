@@ -1,0 +1,27 @@
+<div class="details-container" *ngIf="item">
+  <button class="back-btn" [routerLink]="['/items']">← Назад до списку</button>
+
+  <div class="details-content">
+      <img [src]="item.logoUrl" [alt]="item.title" class="details-image">
+
+      <div class="info">
+          <h1>{{ item.title }}</h1>
+          <p><strong>Розробник:</strong> {{ item.developer }}</p>
+          <p><strong>Категорія:</strong> {{ item.category }}</p>
+          <p><strong>Версія:</strong> {{ item.version }}</p>
+          <p><strong>Ліцензія:</strong> {{ item.license }}</p>
+          <p><strong>Рейтинг:</strong> {{ item.rating }} / 5</p>
+
+          <div class="tags">
+              <span *ngFor="let tag of item.tags" class="tag">#{{ tag }}</span>
+          </div>
+      </div>
+  </div>
+</div>
+
+<div *ngIf="!isLoading && !item" class="not-found">
+  <p>Елемент не знайдено.</p>
+  <button [routerLink]="['/items']">Повернутися до списку</button>
+</div>
+
+<div *ngIf="isLoading" class="loading">Завантаження...</div>

@@ -2,7 +2,7 @@
   width: 180px;
   height: 120px;
   object-fit: contain;
-  border-radius: 8px; /* [cite: 39] */
+  border-radius: 8px; 
 }
 
 .web-card {
@@ -20,8 +20,20 @@
   box-shadow: 0 4px 15px rgba(255, 202, 40, 0.2); 
   transform: translateY(-2px); 
 }
+.details-button {
+  display: inline-block;
+  position: relative; 
+  z-index: 10;        
+  cursor: pointer;
+}
 
-
+.details-image {
+  width: 100px; 
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
 .recent-card {
   background-color: #f0f7ff; 
   border-color: #007bff;

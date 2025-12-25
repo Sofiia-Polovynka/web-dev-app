@@ -1,12 +1,14 @@
+// app.ts
 import { Component } from '@angular/core';
-import { ItemsList } from './components/items-list/item-list';
+import { RouterModule } from '@angular/router'; 
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [ItemsList],
+  imports: [RouterModule], 
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-  appTitle = 'Modern Web Development Tools';}
+  appTitle = 'Modern Web Development Tools';
+}

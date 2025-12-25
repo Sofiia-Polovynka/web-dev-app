@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { WebItem } from '../../shared/models/web-item.model'; 
-import { BehaviorSubject, Observable } from 'rxjs'; 
+import { BehaviorSubject, Observable, of } from 'rxjs'; 
 
 @Injectable({
   providedIn: 'root'
@@ -57,5 +57,10 @@ export class DataService {
       item.developer.toLowerCase().includes(text)
     ); 
     this.itemsSubject.next(filtered);
+  }
+    getItemById(id: number): Observable<WebItem | undefined> {
+      const item = this.originalItems.find(i => i.id === id);
+      return of(item);
+     
   }
 }

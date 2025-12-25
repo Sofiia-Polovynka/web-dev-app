@@ -23,8 +23,10 @@
       <p class="actual">✅ Стабільна версія</p>
     }
 
-    <div class="card-actions">
-      <button class="details-btn" (click)="onDetailsClick ()">Детальніше</button> 
+    <div class="card-footer">
+      <a [routerLink]="['/items', item.id]" class="details-button">
+        Детальніше
+      </a>
+    </div>
     </div>
   </div>
-</div>
