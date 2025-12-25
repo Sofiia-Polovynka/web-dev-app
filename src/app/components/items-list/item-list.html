@@ -1,0 +1,23 @@
+<div class="container">
+  <h2>Список інструментів</h2>
+
+  <div class="search-box">
+    <input 
+      type="text" 
+      [(ngModel)]="searchText" 
+      (input)="onSearchChange()" placeholder="Введіть назву для пошуку..."
+      class="form-control"
+    >
+  </div>
+
+  <div class="items-grid">
+    @for (element of webItems; track element.id) {
+      <app-item-card 
+        [item]="element" 
+        (selectItem)="handleItemSelected($event)">
+      </app-item-card>
+    } @empty {
+      <p class="no-results">Нічого не знайдено за вашим запитом "{{searchText}}"</p>
+    }
+  </div>
+</div>
