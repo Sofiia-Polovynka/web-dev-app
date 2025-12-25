@@ -1,4 +1,5 @@
 <div class="web-card" 
+     appHighlight
      [ngClass]="{ 
         'premium-tool': item.rating >= 4.8, 
         'recent-card': isRecentUpdate(item.releaseDate) 
@@ -7,7 +8,7 @@
   <img [src]="item.logoUrl" [alt]="item.title" class="web-image">
   
   <div class="web-content">
-    <h3>{{ item.title }}</h3>
+    <h3>{{ item.title | summary:15 }}</h3>
     
     @if (item.rating >= 4.8) {
       <p style="color: #ffa000; font-weight: bold; margin: 0;">⭐ Топ вибір</p>
@@ -28,5 +29,6 @@
         Детальніше
       </a>
     </div>
-    </div>
-  </div>
+    
+  </div> </div> 
+

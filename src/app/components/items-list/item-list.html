@@ -5,13 +5,14 @@
     <input 
       type="text" 
       [(ngModel)]="searchText" 
-      (input)="onSearchChange()" placeholder="Введіть назву для пошуку..."
+      (input)="onSearchChange()" 
+       placeholder="Введіть назву для пошуку..."
       class="form-control"
     >
   </div>
 
   <div class="items-grid">
-    @for (element of webItems; track element.id) {
+    @for (element of (items$ | async); track element.id) {
       <app-item-card 
         [item]="element" 
         (selectItem)="handleItemSelected($event)">

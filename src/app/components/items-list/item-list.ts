@@ -1,8 +1,8 @@
-import { Component, OnInit, OnDestroy } from '@angular/core'; 
-import { Subscription } from 'rxjs'; 
-import { WebItem } from '../../shared/models/web-item.model';
+import { Component, OnInit } from '@angular/core'; 
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Observable } from 'rxjs';
+import { WebItem } from '../../shared/models/web-item.model';
 import { ItemsCard } from './item-card/items-card'; 
 import { DataService } from '../../shared/services/data';
 
@@ -13,34 +13,19 @@ import { DataService } from '../../shared/services/data';
   templateUrl: './item-list.html',
   styleUrl: './item-list.css'
 })
-
-export class ItemsList implements OnInit, OnDestroy { 
+export class ItemsList implements OnInit { 
+  items$: Observable<WebItem[]> | undefined;
   searchText: string = '';
-  webItems: WebItem[] = [];
-
-  private itemsSubscription!: Subscription; 
-
-  constructor(private dataService: DataService) { }
+  constructor(private dataService: DataService) {}
 
   ngOnInit(): void {
-    this.itemsSubscription = this.dataService.getItems().subscribe((data: WebItem[]) => {
-      this.webItems = data; 
-      console.log('Дані отримано через Observable:', this.webItems);
-    });
+    this.items$ = this.dataService.getItems(); 
   }
 
   onSearchChange(): void {
     this.dataService.searchItems(this.searchText); 
   }
- 
-  ngOnDestroy(): void {
-    if (this.itemsSubscription) {
-      this.itemsSubscription.unsubscribe(); 
-      console.log('Відписка виконана успішно');
-    }
-  }
-
-  handleItemSelected(selectedItem: any) {
+    handleItemSelected(selectedItem: any) {
     console.log('Обраний елемент:', selectedItem);
     alert('Ви обрали: ' + selectedItem.title); 
   }
