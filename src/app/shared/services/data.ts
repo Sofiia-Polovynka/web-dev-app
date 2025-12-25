@@ -1,11 +1,12 @@
 import { Injectable } from '@angular/core';
 import { WebItem } from '../../shared/models/web-item.model'; 
+import { BehaviorSubject, Observable } from 'rxjs'; 
+
 @Injectable({
   providedIn: 'root'
 })
 export class DataService {
-
-  private items: WebItem[] = [
+  private originalItems: WebItem[] = [
     {
       id: 1,
       title: 'Angular',
@@ -34,9 +35,27 @@ export class DataService {
     }
   ];
 
+  private itemsSubject = new BehaviorSubject<WebItem[]>(this.originalItems);
+
+  items$ = this.itemsSubject.asObservable();
+
   constructor() { }
 
-  getItems(): WebItem[] {
-    return this.items;
+    getItems(): Observable<WebItem[]> {
+    return this.items$; 
+  }
+  searchItems(query: string): void {
+    const text = query.toLowerCase().trim();
+
+    if (!text) {
+      this.itemsSubject.next(this.originalItems);
+      return;
+    }
+
+    const filtered = this.originalItems.filter(item =>
+      item.title.toLowerCase().includes(text) ||
+      item.developer.toLowerCase().includes(text)
+    ); 
+    this.itemsSubject.next(filtered);
   }
 }
