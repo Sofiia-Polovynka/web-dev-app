@@ -1,0 +1,52 @@
+<div class="form-wrapper">
+  <form [formGroup]="itemForm" (ngSubmit)="onSubmit()" class="form-container">
+    <h2>Деталі інструменту</h2>
+
+    <div class="form-group">
+      <label>Назва проекту:</label>
+      <input formControlName="title" placeholder="Наприклад: React">
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Розробник:</label>
+        <input formControlName="developer" placeholder="Google / Meta">
+      </div>
+      <div class="form-group">
+        <label>Категорія:</label>
+        <input formControlName="category" placeholder="Framework">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Версія:</label>
+        <input formControlName="version" placeholder="18.2.0">
+      </div>
+      <div class="form-group">
+        <label>Ліцензія:</label>
+        <input formControlName="license" placeholder="MIT / Apache">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>URL Логотипу:</label>
+      <input formControlName="logoUrl" placeholder="https://...">
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Рейтинг (0-5):</label>
+        <input type="number" formControlName="rating" step="0.1">
+      </div>
+      <div class="checkbox-group">
+        <label><input type="checkbox" formControlName="isStable"> Стабільна</label>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" [disabled]="itemForm.invalid" class="btn-primary">Зберегти дані</button>
+    </div>
+  </form>
+</div>
+
