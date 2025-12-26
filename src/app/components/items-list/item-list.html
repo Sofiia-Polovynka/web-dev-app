@@ -1,12 +1,17 @@
 <div class="container">
-  <h2>Список інструментів</h2>
+  <div class="header-actions">
+    <h2>Список інструментів</h2>
+    <button class="btn-add" [routerLink]="['/add-item']">
+      + Додати інструмент
+    </button>
+  </div>
 
   <div class="search-box">
     <input 
       type="text" 
       [(ngModel)]="searchText" 
       (input)="onSearchChange()" 
-       placeholder="Введіть назву для пошуку..."
+      placeholder="Введіть назву для пошуку..."
       class="form-control"
     >
   </div>
@@ -22,3 +27,4 @@
     }
   </div>
 </div>
+s

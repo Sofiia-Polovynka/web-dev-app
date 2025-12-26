@@ -36,14 +36,15 @@ export class DataService {
   ];
 
   private itemsSubject = new BehaviorSubject<WebItem[]>(this.originalItems);
-
+  
   items$ = this.itemsSubject.asObservable();
 
   constructor() { }
 
-    getItems(): Observable<WebItem[]> {
+  getItems(): Observable<WebItem[]> {
     return this.items$; 
   }
+
   searchItems(query: string): void {
     const text = query.toLowerCase().trim();
 
@@ -58,9 +59,21 @@ export class DataService {
     ); 
     this.itemsSubject.next(filtered);
   }
-    getItemById(id: number): Observable<WebItem | undefined> {
-      const item = this.originalItems.find(i => i.id === id);
-      return of(item);
-     
+
+  getItemById(id: number): Observable<WebItem | undefined> {
+    const item = this.originalItems.find(i => i.id === id);
+    return of(item);
+  }
+
+  addItem(newItem: WebItem): void {
+    const nextId = this.originalItems.length > 0 
+      ? Math.max(...this.originalItems.map(i => i.id)) + 1 
+      : 1;
+
+    const itemWithId = { ...newItem, id: nextId };
+
+    this.originalItems.push(itemWithId);
+
+    this.itemsSubject.next([...this.originalItems]);
   }
 }

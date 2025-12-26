@@ -5,11 +5,12 @@ import { Observable } from 'rxjs';
 import { WebItem } from '../../shared/models/web-item.model';
 import { ItemsCard } from './item-card/items-card'; 
 import { DataService } from '../../shared/services/data';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-items-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, ItemsCard], 
+  imports: [CommonModule, FormsModule, ItemsCard, RouterModule], 
   templateUrl: './item-list.html',
   styleUrl: './item-list.css'
 })
